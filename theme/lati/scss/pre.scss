@@ -29,3 +29,18 @@ $input-border-color: #D3CBC9;
 $input-focus-border-color: $brand-500;
 $navbar-light-active-color: $brand-600;
 $course-content-maxwidth: 1180px;
+// Identity guide v1.0 tokens.
+$highlight: #B12A2A; $accent: #F6A04D; $brand-soft: #FBEDEC; $brand-soft-line: #F3DAD7; $brand-ink: #8A1B1B; $line-strong: #D3CBC9;
+$success: #277A57; $warning: #7A5010; $danger: #B74433; $info: #6B3A12;
+$font-size-base: 1rem;
+$border-radius: 1rem; $border-radius-lg: 1.5rem; $card-border-radius: 1.5rem;
+$navbar-height: 88px;
+$grad-hero: radial-gradient(90% 130% at 0% 0%, #D8443E 0%, rgba(216, 68, 62, 0) 60%), linear-gradient(112deg, #C23333 0%, #9A2020 50%, #5E1111 100%);
+$grad-card: radial-gradient(70% 110% at 4% -10%, rgba(240, 92, 74, .62) 0%, rgba(240, 92, 74, 0) 62%), radial-gradient(60% 85% at 40% 122%, rgba(240, 96, 48, .50) 0%, rgba(240, 96, 48, 0) 66%), radial-gradient(60% 90% at 78% -20%, rgba(214, 62, 62, .42) 0%, rgba(214, 62, 62, 0) 64%), radial-gradient(80% 120% at 104% 104%, rgba(58, 8, 10, .80) 0%, rgba(58, 8, 10, 0) 62%), linear-gradient(112deg, #C23333 0%, #9A2020 50%, #5E1111 100%);
+$grad-button: linear-gradient(100deg, #C93A37 0%, #A82525 52%, #851A1A 100%);
+$grad-footer: linear-gradient(135deg, #5A1012 0%, #761717 50%, #9A2020 100%);
+$grad-sidebar: linear-gradient(185deg, #A92626 0%, #8A1C1C 45%, #5E1111 100%);
+$shadow-sm: 0 4px 16px rgba(94, 17, 17, .05);
+$shadow-md: 0 14px 36px rgba(94, 17, 17, .09);
+$shadow-lg: 0 24px 60px rgba(94, 17, 17, .14);
+$focus-ring: 0 0 0 4px rgba(194, 51, 51, .22);

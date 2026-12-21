@@ -46,11 +46,15 @@ function theme_lati_course_image(core_course_list_element $course, string $catid
 function theme_lati_landing_context(): array {
     global $DB, $OUTPUT, $CFG;
     require_once($CFG->dirroot . '/course/lib.php');
+    $icons = ['finance' => 'fa-coins', 'computing' => 'fa-laptop-code', 'cybersecurity' => 'fa-shield-halved',
+        'engineering' => 'fa-screwdriver-wrench', 'logistics' => 'fa-truck-fast', 'legal' => 'fa-scale-balanced',
+        'pr-media' => 'fa-bullhorn', 'management' => 'fa-briefcase', 'networking' => 'fa-tower-broadcast',
+        'postal' => 'fa-envelope-open-text', 'soft-skills' => 'fa-comments', 'marketing' => 'fa-chart-line'];
     $cats = [];
     foreach (core_course_category::top()->get_children() as $cat) {
         if (!$cat->visible || empty($cat->idnumber)) { continue; }
         $cats[] = ['name' => format_string($cat->name), 'count' => $cat->get_courses_count(['recursive' => true]),
-            'url' => (new moodle_url('/course/index.php', ['categoryid' => $cat->id]))->out(false), 'image' => theme_lati_field_cover((string) $cat->idnumber)];
+            'url' => (new moodle_url('/course/index.php', ['categoryid' => $cat->id]))->out(false), 'image' => theme_lati_field_cover((string) $cat->idnumber), 'icon' => $icons[$cat->idnumber] ?? 'fa-graduation-cap'];
     }
     $courses = [];
     $catidn = $DB->get_records_menu('course_categories', null, '', 'id, idnumber');
@@ -61,7 +65,8 @@ function theme_lati_landing_context(): array {
         $summary = trim(strip_tags(format_text($c->summary, $c->summaryformat)));
         $hours = $DB->get_field_sql("SELECT d.value FROM {customfield_data} d JOIN {customfield_field} f ON f.id = d.fieldid WHERE f.shortname = 'hours' AND d.instanceid = ?", [$c->id]);
         $price = $DB->get_field_sql("SELECT MIN(cost) FROM {enrol} WHERE courseid = ? AND enrol = 'fee' AND status = 0", [$c->id]);
-        $courses[] = ['name' => format_string($c->fullname), 'category' => format_string($catname[$c->category] ?? ''),
+        $units = $DB->count_records_select('course_sections', 'course = ? AND section > 0', [$c->id]);
+        $courses[] = ['name' => format_string($c->fullname), 'code' => s($c->shortname), 'units' => $units, 'category' => format_string($catname[$c->category] ?? ''),
             'summary' => core_text::substr($summary, 0, 120) . (core_text::strlen($summary) > 120 ? '…' : ''),
             'image' => theme_lati_course_image($el, (string) ($catidn[$c->category] ?? '')),
             'url' => (new moodle_url('/course/view.php', ['id' => $c->id]))->out(false),
@@ -73,6 +78,7 @@ function theme_lati_landing_context(): array {
     }
     return [
         'hero' => $OUTPUT->image_url('hero/home-wide', 'theme_lati')->out(false),
+        'heromobile' => $OUTPUT->image_url('hero/home-mobile', 'theme_lati')->out(false),
         'searchurl' => (new moodle_url('/course/search.php'))->out(false),
         'coursesurl' => (new moodle_url('/course/index.php'))->out(false),
         'signupurl' => (new moodle_url('/login/signup.php'))->out(false),
