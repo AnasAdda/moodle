@@ -286,7 +286,7 @@ h1, h2, h3, h4, h5 { line-height: 1.42; }
 .modal-header .modal-title, .modal-header .close, .modal-header .btn-close { color: #fff; opacity: 1; }
 .table thead th { background: $surface-2; border-bottom: 1px solid $line; }
 
-/* Inner pages: white card on #EEEDED, soft red shadow */
+/* Inner pages: white card on #FAFAFA, soft red shadow */
 #page.drawers .main-inner { border-radius: 28px; box-shadow: $shadow-sm; padding: 2rem 2.25rem; }
 #page-header h1 { font-size: clamp(1.4rem, 2.7vw, 2.15rem); text-wrap: balance; }
 #page-header h1::after { display: none; }
@@ -323,3 +323,9 @@ h1, h2, h3, h4, h5 { line-height: 1.42; }
 }
 .navbar .primary-navigation .navigation { align-items: center; }
 .navbar .primary-navigation .navigation .nav-link { height: auto !important; padding-block: .45rem; }
+/* #FAFAFA background: faint border keeps white cards defined */
+.lati-stat, .lati-field, .lati-course, .lati-steps li, .lati-partner, .lati-empty,
+.card, .courses .coursebox, .course_category_tree.category-browse-0 > .content > .subcategories > .category,
+#page.drawers .main-inner:not(.lati-main) { border: 1px solid #EFEBEA !important; }
+.navbar.fixed-top .primary-navigation, .navbar.fixed-top .moremenu { height: 100%; }
+.navbar.fixed-top .moremenu .navbar-nav, .navbar.fixed-top .moremenu .nav-item { height: 100%; display: flex; align-items: center; }
