@@ -1,0 +1,30 @@
+// LATI identity — variables applied before Bootstrap / Boost.
+$brand-500: #C23333; $brand-600: #9A2020; $brand-700: #761717; $brand-900: #5E1111;
+$ink: #2B2726; $ink-2: #565050; $ink-3: #6B6462;
+$line: #E4DFDE; $page-bg: #EEEDED; $surface-2: #F7F6F6;
+
+$primary: $brand-600;
+$secondary: #E4DFDE;
+$success: #1F7A4D;
+$info: #2B6CB0;
+$warning: #B7791F;
+$danger: #C62828;
+$body-bg: $page-bg;
+$body-color: $ink;
+$text-muted: $ink-3;
+$link-color: $brand-600;
+$link-hover-color: $brand-700;
+$border-color: $line;
+
+$font-family-sans-serif: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+$font-size-base: 0.95rem;
+$headings-font-weight: 800;
+$btn-font-weight: 700;
+$border-radius: .75rem;
+$border-radius-lg: 1rem;
+$border-radius-sm: .5rem;
+$card-border-radius: 1.25rem;
+$card-border-color: $line;
+$input-border-color: #D3CBC9;
+$input-focus-border-color: $brand-500;
+$navbar-light-active-color: $brand-600;

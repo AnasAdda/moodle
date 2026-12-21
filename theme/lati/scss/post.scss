@@ -1,0 +1,51 @@
+// LATI identity — styles applied after Boost.
+@font-face { font-family: "Tajawal"; font-weight: 400; font-display: swap; src: url([[font:theme_lati|Tajawal-Regular.ttf]]) format("truetype"); }
+@font-face { font-family: "Tajawal"; font-weight: 500; font-display: swap; src: url([[font:theme_lati|Tajawal-Medium.ttf]]) format("truetype"); }
+@font-face { font-family: "Tajawal"; font-weight: 700; font-display: swap; src: url([[font:theme_lati|Tajawal-Bold.ttf]]) format("truetype"); }
+@font-face { font-family: "Tajawal"; font-weight: 800; font-display: swap; src: url([[font:theme_lati|Tajawal-ExtraBold.ttf]]) format("truetype"); }
+
+body { font-family: $font-family-sans-serif; }
+h1, h2, h3, .h1, .h2, .h3 { color: $ink; letter-spacing: 0; }
+.page-header-headings h1 { font-weight: 800; }
+
+// Top bar: white with a thin brand line, logo bigger.
+.navbar.fixed-top { border-bottom: 3px solid $brand-600; box-shadow: 0 2px 12px rgba(43, 39, 38, .06); }
+.navbar .navbar-brand .logo { height: 36px; width: auto; max-height: none; }
+.navbar .primary-navigation .navigation .nav-link.active { border-bottom-color: $brand-600; font-weight: 700; }
+
+// Buttons: brand gradient like the academy site.
+.btn-primary { background: linear-gradient(135deg, $brand-500, $brand-700); border: 0; box-shadow: 0 6px 16px rgba(154, 32, 32, .22); }
+.btn-primary:hover, .btn-primary:focus { background: linear-gradient(135deg, $brand-600, $brand-900); }
+.btn-secondary { background: #fff; border: 1.5px solid $line; color: $ink; }
+.btn-outline-primary { border-width: 1.5px; }
+
+// Cards and course boxes.
+.card { border: 0; box-shadow: 0 4px 18px rgba(43, 39, 38, .06); }
+.dashboard-card { overflow: hidden; }
+.dashboard-card .card-img, .dashboard-card .card-img-top { border-radius: 0; }
+.course-info-container .coursename, .dashboard-card .coursename { font-weight: 700; color: $ink; }
+
+// Drawers (course index / blocks) and secondary navigation.
+.drawer { background: $surface-2; }
+.secondary-navigation .navigation .nav-tabs .nav-link.active { border-bottom-color: $brand-600; color: $brand-600; }
+.courseindex .courseindex-item.pageitem { background: $brand-600; }
+
+// Login page: academy photo on one side, white card.
+body.pagelayout-login #page {
+  background: url([[pix:theme_lati|hero/login]]) no-repeat, linear-gradient(160deg, #FBFAFA, #F1EDEC 60%, #F3E4E2);
+  background-size: min(26vw, 360px) auto, cover;
+  background-position: left 3vw bottom 6vh, center;
+}
+@media (max-width: 991.98px) { body.pagelayout-login #page { background-image: linear-gradient(160deg, #FBFAFA, #F1EDEC 60%, #F3E4E2); } }
+#page-login-index {
+  .login-container { border-radius: 1.5rem; box-shadow: 0 20px 50px rgba(43, 39, 38, .18); border-top: 5px solid $brand-600; }
+  .login-logo { max-height: 70px; }
+}
+
+// Footer in the dark brand red.
+#page-footer { background: linear-gradient(185deg, #A92626 0%, #8A1C1C 45%, $brand-900 100%); color: rgba(255,255,255,.9); }
+#page-footer a { color: #fff; }
+
+// Progress bars and badges.
+.progress-bar { background-color: $brand-600; }
+.badge-primary, .bg-primary { background-color: $brand-600 !important; }
