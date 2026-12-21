@@ -1,0 +1,17 @@
+{{!
+    @template theme_lati/footer
+    LATI site footer (dark brand red) + Moodle's standard footer hooks.
+}}
+<footer class="lati-footer d-print-none">
+    <div class="container-xl lati-footer-grid">
+        <div>
+            <img class="lati-footer-logo" src="{{config.wwwroot}}/theme/lati/pix/logo-white.svg" alt="LATI">
+            <p>المنصة الرقمية للأكاديمية الليبية للاتصالات والمعلوماتية: برامج تدريبية مسجّلة واختبارات وشهادات معتمدة.</p>
+        </div>
+        <div><b>المنصة</b><a href="{{config.wwwroot}}/course/index.php">البرامج التدريبية</a><a href="{{config.wwwroot}}/my/courses.php">مقرراتي الدراسية</a><a href="{{config.wwwroot}}/login/signup.php">إنشاء حساب</a></div>
+        <div><b>الأكاديمية</b><a href="https://lati.ly" target="_blank" rel="noopener">الموقع الرسمي</a><a href="{{config.wwwroot}}/admin/tool/dataprivacy/summary.php">سياسة الخصوصية</a><a href="mailto:support@lati.ly">الدعم الفني</a></div>
+        <div><b>تواصل معنا</b><span>طرابلس، ليبيا</span><a href="mailto:info@lati.ly">info@lati.ly</a></div>
+    </div>
+    <div class="container-xl lati-footer-bottom"><span>© الأكاديمية الليبية للاتصالات والمعلوماتية</span>{{{ output.standard_footer_html }}}</div>
+    {{{ output.standard_end_of_body_html }}}
+</footer>

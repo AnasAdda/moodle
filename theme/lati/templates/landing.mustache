@@ -1,0 +1,87 @@
+{{!
+    @template theme_lati/landing
+    Public home page in the LATI Knowledge Hub style: hero + search, numbers, training fields, programs, how it works, partners, call to action.
+}}
+<section class="lati-hero">
+    <div class="container-xl lati-hero-grid">
+        <div class="lati-hero-text">
+            <span class="lati-eyebrow">منصة التعلّم الرقمية للأكاديمية الليبية للاتصالات والمعلوماتية</span>
+            <h1>طوّر مهاراتك المهنية<br>وتعلّم <span class="lati-hl">في وقتك</span></h1>
+            <p class="lati-lead">برامج تدريبية مسجّلة في الاتصالات وتقنية المعلومات والإدارة يقدّمها مدرّبو الأكاديمية. سجّل في البرنامج وابدأ فوراً، وارجع لدروسه متى شئت.</p>
+            <form class="lati-search" action="{{searchurl}}" method="get" role="search">
+                <label class="sr-only" for="lati-q">ابحث عن برنامج تدريبي</label>
+                <i class="fa fa-search" aria-hidden="true"></i>
+                <input id="lati-q" name="q" type="search" placeholder="ابحث عن برنامج تدريبي، مدرّب، أو مهارة…">
+                <button class="btn btn-primary" type="submit">ابحث</button>
+            </form>
+            <div class="lati-hero-actions">
+                <a class="btn btn-primary btn-lg" href="{{coursesurl}}">تصفّح البرامج التدريبية</a>
+                {{^loggedin}}<a class="btn btn-secondary btn-lg" href="{{signupurl}}">أنشئ حساباً مجانياً</a>{{/loggedin}}
+            </div>
+        </div>
+        <div class="lati-hero-art"><img src="{{hero}}" alt=""></div>
+    </div>
+</section>
+
+<section class="container-xl lati-stats">
+    {{#stats}}<div class="lati-stat"><b>{{value}}</b><span>{{label}}</span></div>{{/stats}}
+</section>
+
+{{#hascategories}}
+<section class="container-xl lati-section">
+    <div class="lati-head"><div><h2>المجالات <span class="lati-hl">التدريبية</span></h2><p>دبلومات متكاملة وبرامج مستقلة في كل مجال</p></div><a class="lati-more" href="{{coursesurl}}">عرض الكل <i class="fa fa-arrow-left"></i></a></div>
+    <div class="lati-fields">
+        {{#categories}}
+        <a class="lati-field" href="{{url}}">
+            <img src="{{image}}" alt="" loading="lazy">
+            <span><b>{{name}}</b><small>{{count}} برامج</small></span>
+        </a>
+        {{/categories}}
+    </div>
+</section>
+{{/hascategories}}
+
+<section class="container-xl lati-section">
+    <div class="lati-head"><div><h2>برامج تدريبية <span class="lati-hl">مختارة لك</span></h2><p>أحدث البرامج المنشورة على المنصة</p></div><a class="lati-more" href="{{coursesurl}}">عرض الكل <i class="fa fa-arrow-left"></i></a></div>
+    {{#hascourses}}
+    <div class="lati-courses">
+        {{#courses}}
+        <a class="lati-course" href="{{url}}">
+            <span class="lati-cover"><img src="{{image}}" alt="" loading="lazy"></span>
+            <span class="lati-course-body">
+                <small class="lati-cat">{{category}}</small>
+                <b>{{name}}</b>
+                <span class="lati-sum">{{summary}}</span>
+                <span class="lati-meta">{{#hours}}<span><i class="fa fa-clock-o"></i> {{hours}} ساعة</span>{{/hours}}{{#price}}<span class="lati-price">{{price}} د.ل</span>{{/price}}{{^price}}<span class="lati-price">مجاني</span>{{/price}}</span>
+            </span>
+        </a>
+        {{/courses}}
+    </div>
+    {{/hascourses}}
+    {{^hascourses}}<p class="lati-empty">لا توجد برامج منشورة بعد.</p>{{/hascourses}}
+</section>
+
+<section class="container-xl lati-section">
+    <div class="lati-how">
+        <h2>سجّل في البرنامج التدريبي وابدأ التعلّم <span class="lati-hl">فوراً</span></h2>
+        <ol>
+            <li><span>1</span><b>اختر البرنامج</b><p>تصفّح المجالات واقرأ تفاصيل كل برنامج ومحتواه.</p></li>
+            <li><span>2</span><b>سجّل وادفع</b><p>أنشئ حسابك وسجّل في البرنامج بالدفع أو بكود التفعيل.</p></li>
+            <li><span>3</span><b>تعلّم واحصل على الشهادة</b><p>شاهد الدروس، اجتز الاختبارات، واحصل على شهادة الأكاديمية.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="container-xl lati-section">
+    <div class="lati-head"><div><h2>الاعتمادات <span class="lati-hl">والشراكات</span></h2><p>شركاء الأكاديمية من كبرى الشركات والجهات الدولية</p></div></div>
+    <div class="lati-partners">{{#partners}}<span class="lati-partner"><img src="{{image}}" alt="{{name}}" loading="lazy"></span>{{/partners}}</div>
+</section>
+
+{{^loggedin}}
+<section class="container-xl lati-section">
+    <div class="lati-cta">
+        <div><h2>ابدأ رحلتك التعليمية اليوم</h2><p>أنشئ حسابك مجاناً وتصفّح البرامج التدريبية للأكاديمية.</p></div>
+        <div class="lati-cta-actions"><a class="btn btn-light btn-lg" href="{{signupurl}}">إنشاء حساب</a><a class="btn btn-outline-light btn-lg" href="{{loginurl}}">تسجيل الدخول</a></div>
+    </div>
+</section>
+{{/loggedin}}

@@ -19,3 +19,12 @@ $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
 $THEME->haseditswitch = true;
 $THEME->usescourseindex = true;
 $THEME->activityheaderconfig = ['notitle' => true];
+
+// Boost's layouts, with our own public home page.
+$THEME->layouts = (function() {
+    $THEME = new stdClass();
+    require(__DIR__ . '/../boost/config.php');
+    $layouts = $THEME->layouts;
+    $layouts['frontpage'] = ['file' => 'frontpage.php', 'regions' => ['side-pre'], 'defaultregion' => 'side-pre', 'options' => ['nonavbar' => true]];
+    return $layouts;
+})();

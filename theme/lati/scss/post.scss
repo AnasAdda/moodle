@@ -49,3 +49,157 @@ body.pagelayout-login #page {
 // Progress bars and badges.
 .progress-bar { background-color: $brand-600; }
 .badge-primary, .bg-primary { background-color: $brand-600 !important; }
+
+// ---------- Public home page (layout/frontpage.php) ----------
+.lati-landing { background: $page-bg; }
+#page.drawers.lati-landing { padding-left: 0; padding-right: 0; }
+#page.drawers.lati-landing .main-inner.lati-main { max-width: none; width: 100%; margin: 0; padding: 0 0 1rem; background: transparent; box-shadow: none; border-radius: 0; }
+.lati-hl { color: $brand-600; }
+.lati-hero { padding: 2rem 0 1rem; }
+.lati-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem; align-items: center; background: #fff; border-radius: 1.75rem; padding: 2.5rem; box-shadow: 0 10px 40px rgba(43,39,38,.07); }
+.lati-eyebrow { display: inline-block; background: #F7E9E8; color: $brand-700; font-weight: 700; font-size: .85rem; border-radius: 999px; padding: .35rem 1rem; }
+.lati-hero h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 800; line-height: 1.3; margin: 1rem 0 .75rem; }
+.lati-lead { color: $ink-2; font-size: 1.05rem; line-height: 1.9; max-width: 36rem; }
+.lati-search { position: relative; display: flex; gap: .5rem; margin: 1.25rem 0; max-width: 34rem; }
+.lati-search i { position: absolute; inset-inline-start: 1rem; top: 50%; transform: translateY(-50%); color: $ink-3; }
+.lati-search input { flex: 1; border: 1.5px solid $line; border-radius: 1rem; padding: .85rem 2.75rem .85rem 1rem; padding-inline-start: 2.75rem; padding-inline-end: 1rem; background: $surface-2; }
+.lati-search input:focus { outline: 0; border-color: $brand-500; background: #fff; }
+.lati-search .btn { border-radius: 1rem; padding-inline: 1.5rem; }
+.lati-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.lati-hero-actions .btn { border-radius: 1rem; }
+.lati-hero-art img { width: 100%; height: auto; border-radius: 1.25rem; }
+.lati-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.25rem; }
+.lati-stat { background: #fff; border-radius: 1.25rem; padding: 1.25rem; text-align: center; box-shadow: 0 4px 18px rgba(43,39,38,.05); }
+.lati-stat b { display: block; font-size: 2rem; font-weight: 800; color: $brand-600; }
+.lati-stat span { color: $ink-2; font-weight: 500; }
+.lati-section { margin-top: 3rem; }
+.lati-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.lati-head h2 { font-size: 1.75rem; font-weight: 800; margin: 0; }
+.lati-head p { color: $ink-3; margin: .25rem 0 0; }
+.lati-more { font-weight: 700; white-space: nowrap; }
+.lati-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.lati-field { display: flex; align-items: center; gap: .9rem; background: #fff; border-radius: 1.25rem; padding: .75rem; color: $ink; box-shadow: 0 4px 18px rgba(43,39,38,.05); transition: transform .15s, box-shadow .15s; }
+.lati-field:hover { text-decoration: none; color: $brand-600; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(154,32,32,.12); }
+.lati-field img { width: 64px; height: 64px; object-fit: cover; border-radius: .9rem; background: $surface-2; }
+.lati-field b { display: block; font-weight: 700; }
+.lati-field small { color: $ink-3; }
+.lati-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.lati-course { display: flex; flex-direction: column; background: #fff; border-radius: 1.25rem; overflow: hidden; color: $ink; box-shadow: 0 4px 18px rgba(43,39,38,.06); transition: transform .15s, box-shadow .15s; }
+.lati-course:hover { text-decoration: none; color: $ink; transform: translateY(-3px); box-shadow: 0 14px 34px rgba(154,32,32,.13); }
+.lati-cover { display: block; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #FBFAFA, #F1EDEC 60%, #F3E4E2); }
+.lati-cover img { width: 100%; height: 100%; object-fit: cover; }
+.lati-course-body { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem 1.1rem; flex: 1; }
+.lati-cat { color: $brand-600; font-weight: 700; }
+.lati-course b { font-size: 1.05rem; line-height: 1.5; }
+.lati-sum { color: $ink-3; font-size: .88rem; line-height: 1.7; flex: 1; }
+.lati-meta { display: flex; justify-content: space-between; align-items: center; color: $ink-2; font-size: .88rem; border-top: 1px solid $line; padding-top: .6rem; margin-top: .25rem; }
+.lati-price { font-weight: 800; color: $brand-600; font-size: 1rem; }
+.lati-empty { background: #fff; border-radius: 1.25rem; padding: 2rem; text-align: center; color: $ink-3; }
+.lati-how { background: #fff; border-radius: 1.75rem; padding: 2.25rem; box-shadow: 0 4px 18px rgba(43,39,38,.05); }
+.lati-how h2 { font-size: 1.6rem; font-weight: 800; text-align: center; margin-bottom: 1.5rem; }
+.lati-how ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.lati-how li { background: $surface-2; border-radius: 1.25rem; padding: 1.25rem; }
+.lati-how li span { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border-radius: .85rem; background: linear-gradient(135deg, $brand-500, $brand-700); color: #fff; font-weight: 800; margin-bottom: .6rem; }
+.lati-how li b { display: block; font-size: 1.05rem; }
+.lati-how li p { color: $ink-3; margin: .3rem 0 0; }
+.lati-partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .85rem; }
+.lati-partner { display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 1rem; height: 88px; padding: 1rem; box-shadow: 0 4px 14px rgba(43,39,38,.04); }
+.lati-partner img { max-width: 100%; max-height: 52px; object-fit: contain; }
+.lati-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; border-radius: 1.75rem; padding: 2.25rem; color: #fff; background: linear-gradient(185deg, #A92626 0%, #8A1C1C 45%, $brand-900 100%); }
+.lati-cta h2 { color: #fff; font-weight: 800; margin: 0 0 .35rem; }
+.lati-cta p { color: rgba(255,255,255,.85); margin: 0; }
+.lati-cta-actions { display: flex; gap: .75rem; }
+.lati-cta .btn-light { color: $brand-700; font-weight: 800; border-radius: 1rem; }
+.lati-cta .btn-outline-light { border-radius: 1rem; }
+.lati-footer { margin-top: 3rem; background: linear-gradient(185deg, #A92626 0%, #8A1C1C 45%, $brand-900 100%); color: rgba(255,255,255,.85); padding: 2.5rem 0 1rem; }
+.lati-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; }
+.lati-footer-grid > div { display: flex; flex-direction: column; gap: .45rem; }
+.lati-footer b { color: #fff; font-size: 1.05rem; margin-bottom: .25rem; }
+.lati-footer a { color: rgba(255,255,255,.85); }
+.lati-footer a:hover { color: #fff; }
+.lati-footer-logo { height: 46px; width: auto; align-self: flex-start; margin-bottom: .5rem; }
+.lati-footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255,255,255,.18); margin-top: 2rem; padding-top: 1rem; font-size: .85rem; }
+.lati-footer-bottom .tool_usertours-resettourcontainer, .lati-footer-bottom .logininfo { display: none; }
+@media (max-width: 991.98px) {
+  .lati-hero-grid { grid-template-columns: 1fr; padding: 1.5rem; }
+  .lati-hero-art { order: -1; }
+  .lati-stats { grid-template-columns: repeat(2, 1fr); }
+  .lati-how ol { grid-template-columns: 1fr; }
+  .lati-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ============ Inner pages (LATI app style) ============ */
+body:not(.pagelayout-login) #page.drawers { background: $page-bg; }
+#page-header .card, #page-header > div { background: transparent; box-shadow: none; }
+#page-header .page-context-header, #page-header h1 { font-weight: 800; }
+#page.drawers .main-inner { background: #fff; border-radius: 1.5rem; box-shadow: 0 6px 28px rgba(43,39,38,.06); padding: 1.75rem; margin-top: 1.25rem; margin-bottom: 2rem; }
+#page-header { position: relative; padding-top: .5rem; }
+#page-header h1::after { content: ""; display: block; width: 3rem; height: 4px; border-radius: 4px; margin-top: .5rem; background: linear-gradient(90deg, $brand-500, $brand-700); }
+.secondary-navigation { margin-bottom: .5rem; }
+.breadcrumb-item a { color: $brand-600; }
+
+/* course index / left drawer: red gradient like the old sidebar */
+.drawer.drawer-left { background: linear-gradient(185deg, #A92626 0%, #8A1C1C 45%, $brand-900 100%); color: #fff; }
+.drawer.drawer-left .drawerheader .btn, .drawer.drawer-left .drawerheader .icon,
+.drawer.drawer-left .courseindex-section-title a, .drawer.drawer-left .courseindex-link,
+.drawer.drawer-left .courseindex-chevron, .drawer.drawer-left .btn-icon, .drawer.drawer-left .dropdown-toggle { color: #fff !important; }
+.drawer.drawer-left .courseindex .courseindex-item { border-radius: .65rem; }
+.drawer.drawer-left .courseindex .courseindex-item:hover { background: rgba(255,255,255,.12); }
+.drawer.drawer-left .courseindex .courseindex-item.pageitem { background: #fff; }
+.drawer.drawer-left .courseindex .courseindex-item.pageitem a { color: $brand-700 !important; font-weight: 700; }
+.drawer.drawer-left .courseindex .courseindex-section { border-color: rgba(255,255,255,.15); }
+.drawer.drawer-left .completioninfo .icon, .drawer.drawer-left .courseindex-locked { color: rgba(255,255,255,.75) !important; }
+.drawer.drawer-left .drawertoggle, .drawer.drawer-left .drawerheader { border-color: rgba(255,255,255,.15); }
+
+/* course catalogue: category tiles + course cards */
+#region-main { background: transparent; border: 0; padding: 0; }
+.course_category_tree .collapsible-actions { display: none; }
+.course_category_tree.category-browse-0 > .content > .subcategories { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.course_category_tree.category-browse-0 > .content > .subcategories > .category { background: #fff; border-radius: 1.1rem; padding: 0; margin: 0; border: 1px solid $line; box-shadow: 0 4px 18px rgba(43,39,38,.06); transition: transform .15s, box-shadow .15s; }
+.course_category_tree.category-browse-0 > .content > .subcategories > .category:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(154,32,32,.12); border-color: transparent; }
+.course_category_tree.category-browse-0 .category > .info { padding: 0; background: none; }
+.course_category_tree.category-browse-0 .category > .info .categoryname { margin: 0; background-image: none !important; padding: 0; }
+.course_category_tree.category-browse-0 .category > .info .categoryname a { display: block; padding: 1.1rem 1.25rem; color: $ink; font-weight: 700; font-size: 1.05rem; }
+.course_category_tree.category-browse-0 .category > .info .categoryname a::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 3px; margin-inline-end: .6rem; background: linear-gradient(135deg, $brand-500, $brand-700); }
+.course_category_tree.category-browse-0 .category > .content { display: none; }
+.courses.category-browse, .courses.frontpage-course-list-all, .courses.frontpage-course-list-enrolled, .courses.course-search-result {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
+.courses .coursebox { display: flex; flex-direction: column; background: #fff !important; border: 1px solid $line; border-radius: 1.25rem; overflow: hidden; padding: 0 0 1rem; margin: 0; box-shadow: 0 4px 18px rgba(43,39,38,.07); transition: transform .15s, box-shadow .15s; }
+.courses .coursebox:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(154,32,32,.13); border-color: transparent; }
+.courses .coursebox > .content, .courses .coursebox > .content > .d-flex { display: contents !important; }
+.courses .coursebox .courseimage { order: 1; margin: 0 !important; padding: 0; float: none; width: 100%; max-width: none; }
+.courses .coursebox .courseimage img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; max-height: none; max-width: none; border-radius: 0; }
+.courses .coursebox > .info { order: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; padding: .9rem 1.1rem 0; float: none; width: auto; }
+.courses .coursebox .coursename { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+.courses .coursebox .coursename a { color: $ink; font-weight: 700; }
+.courses .coursebox .coursename a:hover { color: $brand-600; text-decoration: none; }
+.courses .coursebox .content .flex-grow-1 { order: 3; padding: .35rem 1.1rem 0; }
+.courses .coursebox .summary { color: $ink-3; font-size: .9rem; line-height: 1.7; float: none; width: auto; margin: 0; padding: 0; }
+.courses .coursebox .customfields-container, .courses .coursebox .teachers, .courses .coursebox .coursecat { font-size: .85rem; color: $ink-2; margin-top: .4rem; float: none; width: auto; }
+.courses .coursebox .customfields-container { border-top: 1px solid $line; padding-top: .5rem; }
+.courses .coursebox .coursecat a { color: $brand-600; font-weight: 700; }
+.courses .paging, .courses .paging-morelink { grid-column: 1 / -1; }
+.coursesearchbox, .simplesearchform { max-width: 34rem; }
+
+/* dashboard / my courses */
+.block_myoverview .card.dashboard-card { border-radius: 1.25rem; transition: transform .15s, box-shadow .15s; }
+.block_myoverview .card.dashboard-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(154,32,32,.13); }
+.block_myoverview .card-img-top, .block_myoverview .dashboard-card .card-img { aspect-ratio: 16 / 9; height: auto !important; background-size: cover; }
+.block .card-title, .block_myoverview h5 { font-weight: 800; }
+.block.card { border-radius: 1.25rem; }
+.course-summaryitem .course-category, .dashboard-card .categoryname { color: $brand-600; font-weight: 700; }
+
+/* course page sections */
+.course-content .section .course-section-header .sectionname, .course-section .sectionname { font-weight: 800; }
+.course-content .course-section { border-radius: 1.1rem; }
+.activity-item { border-radius: .9rem; }
+.activity-item:hover { background: $surface-2; }
+
+/* LATI footer replaces Boost footer everywhere; keep it full width */
+body { background: $page-bg; }
+#page.drawers { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0; }
+#page.drawers .main-inner { width: calc(100% - 2rem); }
+#page.drawers .lati-footer { margin-top: 2rem; }
+.secondary-navigation, .secondary-navigation .navigation { background: transparent !important; border-bottom-color: $line; }
+body { overflow-x: clip; }
+.secondary-navigation .nav-tabs, .moremenu .nav-tabs { background: transparent; }
