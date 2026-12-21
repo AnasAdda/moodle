@@ -498,8 +498,15 @@ a .icon, .btn .icon { color: inherit; }
 .userinitials, .avatar.current .userinitials { background: $grad-button !important; color: #fff !important; font-weight: 800; border: 0; }
 .usermenu .avatar img, .userpicture { border-radius: 999px; }
 /* Drawer toggles and icon buttons */
-.drawer-toggles .drawer-toggler .btn { width: 46px; height: 46px; border-radius: 16px; background: $grad-button !important; color: #fff !important; box-shadow: 0 10px 22px rgba(154,32,32,.22); }
-.drawer-toggles .drawer-toggler .btn .icon { color: #fff; margin: 0; }
+/* Drawer toggles: quiet round white buttons aligned with the floating navbar edge (not glued to the screen) */
+.drawer-toggles .drawer-toggler { top: 110px !important; margin: 0 !important; }
+.drawer-toggles .drawer-right-toggle { right: 20px !important; left: auto !important; }
+.drawer-toggles .drawer-left-toggle { left: 20px !important; right: auto !important; }
+.drawer-toggles .drawer-toggler .btn { width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px !important; background: #fff !important; color: var(--lati-brand-text) !important; border: 1px solid $line !important; box-shadow: $shadow-sm !important; }
+.drawer-toggles .drawer-toggler .btn:hover { background: $brand-soft !important; border-color: $brand-soft !important; }
+.drawer-toggles .drawer-toggler .btn .icon { color: inherit !important; margin: 0; font-size: 1rem; }
+#page-site-index .drawer-toggles .drawer-right-toggle { display: none !important; }
 .btn-icon { border-radius: 12px; }
 .btn-icon:hover { background: $brand-soft; }
 .form-switch .form-check-input:checked, .custom-switch .custom-control-input:checked ~ .custom-control-label::before,
@@ -659,3 +666,6 @@ html[data-theme=dark] {
 #usernavigation .popover-region-toggle { margin: 0 !important; }
 .navbar.fixed-top .primary-navigation, .navbar.fixed-top .moremenu { display: flex; align-items: center; }
 .navbar.fixed-top .moremenu > .navbar-nav { margin-block: auto; }
+html[data-theme=dark] .drawer-toggles .drawer-toggler .btn { background: $d-surface-2 !important; border-color: $d-line !important; color: $d-brand !important; }
+/* Calendar header: the button shadow was clipped into a grey box by the block card */
+.maincalendar .header .btn, .block .card-body .btn-primary { box-shadow: none !important; }
