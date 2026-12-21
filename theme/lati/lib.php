@@ -64,7 +64,7 @@ function theme_lati_landing_context(): array {
         $el = new core_course_list_element($c);
         $summary = trim(strip_tags(format_text($c->summary, $c->summaryformat)));
         $hours = $DB->get_field_sql("SELECT d.value FROM {customfield_data} d JOIN {customfield_field} f ON f.id = d.fieldid WHERE f.shortname = 'hours' AND d.instanceid = ?", [$c->id]);
-        $price = $DB->get_field_sql("SELECT MIN(cost) FROM {enrol} WHERE courseid = ? AND enrol = 'fee' AND status = 0", [$c->id]);
+        $price = $DB->get_field_sql("SELECT MIN(cost) FROM {enrol} WHERE courseid = ? AND enrol = 'fee'", [$c->id]);
         $units = $DB->count_records_select('course_sections', 'course = ? AND section > 0', [$c->id]);
         $courses[] = ['name' => format_string($c->fullname), 'code' => s($c->shortname), 'units' => $units, 'category' => format_string($catname[$c->category] ?? ''),
             'summary' => core_text::substr($summary, 0, 120) . (core_text::strlen($summary) > 120 ? '…' : ''),

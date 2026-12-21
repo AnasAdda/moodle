@@ -329,3 +329,42 @@ h1, h2, h3, h4, h5 { line-height: 1.42; }
 #page.drawers .main-inner:not(.lati-main) { border: 1px solid #EFEBEA !important; }
 .navbar.fixed-top .primary-navigation, .navbar.fixed-top .moremenu { height: 100%; }
 .navbar.fixed-top .moremenu .navbar-nav, .navbar.fixed-top .moremenu .nav-item { height: 100%; display: flex; align-items: center; }
+
+/* ============ LMS screens (guide §13) ============ */
+/* Lesson page: white, 720px reading width */
+.path-mod-page #region-main .box.generalbox, .path-mod-book #region-main .book_content, .path-mod-page .page-header-headings { max-width: 760px; }
+.path-mod-page #region-main .generalbox { font-size: 1.06rem; line-height: 2; }
+.path-mod-page #region-main .generalbox h3 { font-size: 1.3rem; font-weight: 800; margin-top: 1.75rem; }
+.activity-header .activity-information .badge, .automatic-completion-conditions .badge { border-radius: 999px; padding: .35em .85em; }
+.completion-info .badge-success, .automatic-completion-conditions .badge.alert-success { background: #E5F2EB; color: #277A57; }
+
+/* Quiz: answers as selectable cards, calm info box */
+.que { border: 0; }
+.que .info { background: $surface-2; border: 0; border-radius: 16px; color: $ink-2; }
+.que .info .qno { color: $brand-600; font-weight: 800; }
+.que .formulation { background: #fff; border: 1px solid $line; border-radius: 20px; color: $ink; padding: 1.25rem 1.5rem; }
+.que .qtext { font-size: 1.08rem; font-weight: 700; margin-bottom: 1rem; }
+.que .answer { display: grid; gap: .6rem; }
+.que .answer > div { position: relative; display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; margin: 0; border: 1.5px solid $line; border-radius: 16px; background: $surface-2; cursor: pointer; transition: border-color .2s, background .2s; }
+.que .answer > div:hover { border-color: $line-strong; background: #fff; }
+.que .answer > div:has(input:checked) { border-color: $brand-500; background: $brand-soft; box-shadow: $focus-ring; }
+.que .answer > div label, .que .answer > div .d-flex { flex: 1; margin: 0; cursor: pointer; }
+.que .answer > div.correct { border-color: #277A57; background: #E5F2EB; }
+.que .answer > div.incorrect { border-color: #B74433; background: #F8E8E5; }
+.que .answer input[type=radio] { accent-color: $brand-600; width: 1.1rem; height: 1.1rem; }
+.que .outcome, .que .comment { background: #FFF3E4; color: #6B3A12; border: 0; border-radius: 16px; }
+.qn_buttons .qnbutton { border-radius: 10px; }
+.qn_buttons .qnbutton.thispage .thispageholder { border-color: $brand-600; }
+.qn_buttons .qnbutton.answersaved .trafficlight, .qn_buttons .qnbutton.correct .trafficlight { background-color: $brand-soft; }
+.quizinfo, .quizattemptcounts { color: $ink-2; }
+.generaltable.quizattemptsummary { border-radius: 16px; overflow: hidden; }
+
+/* Activation-code enrolment */
+#page-enrol-index .enrolmentinstances, #page-enrol-index form.mform { max-width: 560px; }
+#page-enrol-index input[name^=enrolpassword] { min-height: 52px; font-size: 1.1rem; letter-spacing: .08em; direction: ltr; text-align: center; max-width: 320px; }
+#page-enrol-index .coursebox { border: 0; background: $surface-2; border-radius: 24px; padding: 1rem; }
+
+/* Course page: progress text, activity rows */
+.course-content .activity-item { border: 1px solid transparent; }
+.course-content .activity-item:hover { border-color: $line; }
+.courseindex .courseindex-item .completioninfo .icon { color: rgba(255,255,255,.8) !important; }
