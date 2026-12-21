@@ -635,3 +635,12 @@ html[data-theme=dark] {
     background-color: $d-surface-2 !important; color: $d-text !important; border-color: $d-line !important; }
   .fp-filename, .fp-filename-field, .fp-path-folder-name { color: $d-text-2 !important; }
 }
+
+/* Breadcrumb / header rows never push the page wider (LTR + RTL) */
+.breadcrumb { flex-wrap: wrap; max-width: 100%; min-width: 0; margin-left: 0 !important; margin-right: 0 !important; }
+#page-navbar, .page-context-header, .page-header-headings, .activity-header, #page-header .d-flex { min-width: 0; max-width: 100%; }
+#page-header .d-flex > * { min-width: 0; }
+@media (max-width: 860px) {
+  .lati-hero .lati-search input::placeholder { font-size: .8rem; }
+  .lati-hero .lati-search input { min-width: 0; }
+}
