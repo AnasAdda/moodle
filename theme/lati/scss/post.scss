@@ -339,7 +339,8 @@ h1, h2, h3, h4, h5 { line-height: 1.42; }
 .card, .courses .coursebox, .course_category_tree.category-browse-0 > .content > .subcategories > .category,
 #page.drawers .main-inner:not(.lati-main) { border: 1px solid #EFEBEA !important; }
 .navbar.fixed-top .primary-navigation, .navbar.fixed-top .moremenu { height: 100%; }
-.navbar.fixed-top .moremenu .navbar-nav, .navbar.fixed-top .moremenu .nav-item { height: 100%; display: flex; align-items: center; }
+.navbar.fixed-top .moremenu .navbar-nav { height: auto; align-self: center; }
+.navbar.fixed-top .moremenu .nav-item { display: flex; align-items: center; }
 
 /* ============ LMS screens (guide §13) ============ */
 /* Lesson page: white, 720px reading width */
@@ -644,3 +645,17 @@ html[data-theme=dark] {
   .lati-hero .lati-search input::placeholder { font-size: .8rem; }
   .lati-hero .lati-search input { min-width: 0; }
 }
+
+/* Navbar order: top-level links stay on one line; Moodle's moremenu moves the rest into «المزيد» */
+.navbar .primary-navigation .moremenu > .navbar-nav > .nav-item > .nav-link { white-space: nowrap !important; }
+.navbar .primary-navigation { min-width: 0; flex: 1 1 auto; }
+/* Edit-mode switch: label and switch on one row */
+.editmode-switch-form, .editmode-switch-form .input-group { display: flex; flex-wrap: nowrap; align-items: center; gap: .5rem; margin: 0; }
+.editmode-switch-form label { white-space: nowrap !important; margin: 0 !important; font-weight: 600; color: $ink-2; }
+.editmode-switch-form .form-check { margin: 0; padding-top: 0; }
+/* User nav: every item vertically centred */
+#usernavigation { display: flex; align-items: center; gap: .4rem; height: 100%; }
+#usernavigation > *, #usernavigation .popover-region { display: flex; align-items: center; margin-block: 0 !important; }
+#usernavigation .popover-region-toggle { margin: 0 !important; }
+.navbar.fixed-top .primary-navigation, .navbar.fixed-top .moremenu { display: flex; align-items: center; }
+.navbar.fixed-top .moremenu > .navbar-nav { margin-block: auto; }
