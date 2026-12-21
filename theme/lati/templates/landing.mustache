@@ -2,42 +2,43 @@
     @template theme_lati/landing
     Public home page, following the LATI visual identity guide v1.0:
     red hero (one red area), section pills, icon field cards, 16:9 program cards, steps, partners, call to action.
+    All interface text comes from theme_lati language strings (Arabic and English).
 }}
 <section class="container-xl lati-hero-wrap">
     <div class="lati-hero notch" style="--hero-wide: url('{{hero}}'); --hero-mobile: url('{{heromobile}}');">
         <div class="lati-hero-text lati-up">
-            <span class="lati-glass-pill">منصة التعلّم الرقمية للأكاديمية الليبية للاتصالات والمعلوماتية</span>
-            <h1>طوّر مهاراتك المهنية وتعلّم <span class="hl">في وقتك</span></h1>
-            <p class="lati-lead">برامج تدريبية مسجّلة في الاتصالات وتقنية المعلومات والإدارة يقدّمها مدرّبو الأكاديمية. سجّل وابدأ فوراً، وارجع للدروس متى شئت.</p>
+            <span class="lati-glass-pill">{{#str}}heroeyebrow, theme_lati{{/str}}</span>
+            <h1>{{#str}}herotitle, theme_lati{{/str}} <span class="hl">{{#str}}herohl, theme_lati{{/str}}</span></h1>
+            <p class="lati-lead">{{#str}}herolead, theme_lati{{/str}}</p>
             <form class="lati-search" action="{{searchurl}}" method="get" role="search">
-                <label class="sr-only" for="lati-q">ابحث عن برنامج تدريبي</label>
+                <label class="sr-only" for="lati-q">{{#str}}searchlabel, theme_lati{{/str}}</label>
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input id="lati-q" name="q" type="search" placeholder="ابحث عن برنامج تدريبي أو مهارة">
-                <button class="btn btn-white" type="submit">ابحث</button>
+                <input id="lati-q" name="q" type="search" placeholder="{{#str}}searchplaceholder, theme_lati{{/str}}">
+                <button class="btn btn-white" type="submit">{{#str}}search, theme_lati{{/str}}</button>
             </form>
             <div class="lati-hero-actions">
-                <a class="btn btn-white" href="{{coursesurl}}">استعرض البرامج <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
-                {{^loggedin}}<a class="btn btn-glass" href="{{signupurl}}">أنشئ حساباً مجانياً</a>{{/loggedin}}
+                <a class="btn btn-white" href="{{coursesurl}}">{{#str}}browseprograms, theme_lati{{/str}} <i class="fa-solid fa-arrow-left lati-arrow" aria-hidden="true"></i></a>
+                {{^loggedin}}<a class="btn btn-glass" href="{{signupurl}}">{{#str}}createfreeaccount, theme_lati{{/str}}</a>{{/loggedin}}
             </div>
         </div>
     </div>
 </section>
 
 <section class="container-xl lati-stats lati-reveal">
-    {{#stats}}<div class="lati-stat"><b>{{value}}</b><span>{{label}}</span></div>{{/stats}}
+    {{#stats}}<div class="lati-stat"><span class="lati-stat-icon"><i class="fa-solid {{icon}}" aria-hidden="true"></i></span><b>{{value}}</b><span>{{label}}</span></div>{{/stats}}
 </section>
 
 {{#hascategories}}
 <section class="container-xl lati-section lati-reveal">
     <div class="lati-head">
-        <div><span class="lati-pill">Training Fields</span><h2>المجالات <span class="hl">التدريبية</span></h2><p>دبلومات متكاملة وبرامج مستقلة في كل مجال</p></div>
-        <a class="lati-more" href="{{coursesurl}}">عرض الكل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+        <div><span class="lati-pill">Training Fields</span><h2>{{#str}}fieldstitle, theme_lati{{/str}} <span class="hl">{{#str}}fieldshl, theme_lati{{/str}}</span></h2><p>{{#str}}fieldsdesc, theme_lati{{/str}}</p></div>
+        <a class="lati-more" href="{{coursesurl}}">{{#str}}viewall, theme_lati{{/str}} <i class="fa-solid fa-arrow-left lati-arrow" aria-hidden="true"></i></a>
     </div>
     <div class="lati-fields">
         {{#categories}}
         <a class="lati-field" href="{{url}}">
             <span class="lati-icon"><i class="fa-solid {{icon}}" aria-hidden="true"></i></span>
-            <span><b>{{name}}</b><small>{{count}} برامج</small></span>
+            <span><b>{{name}}</b><small>{{#str}}programscount, theme_lati, {{count}}{{/str}}</small></span>
         </a>
         {{/categories}}
     </div>
@@ -46,8 +47,8 @@
 
 <section class="container-xl lati-section lati-reveal">
     <div class="lati-head">
-        <div><span class="lati-pill">Training Programs</span><h2>برامج تدريبية <span class="hl">مختارة لك</span></h2><p>أحدث البرامج المنشورة على المنصة</p></div>
-        <a class="lati-more" href="{{coursesurl}}">عرض الكل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+        <div><span class="lati-pill">Training Programs</span><h2>{{#str}}programstitle, theme_lati{{/str}} <span class="hl">{{#str}}programshl, theme_lati{{/str}}</span></h2><p>{{#str}}programsdesc, theme_lati{{/str}}</p></div>
+        <a class="lati-more" href="{{coursesurl}}">{{#str}}viewall, theme_lati{{/str}} <i class="fa-solid fa-arrow-left lati-arrow" aria-hidden="true"></i></a>
     </div>
     {{#hascourses}}
     <div class="lati-courses">
@@ -58,34 +59,34 @@
                 <span class="lati-pills"><span class="lati-pill">{{category}}</span><span class="lati-pill lati-pill-grey"><bdi dir="ltr">{{code}}</bdi></span></span>
                 <b class="lati-course-title">{{name}}</b>
                 <span class="lati-facts">
-                    <span><small>المدة</small><b>{{#hours}}{{hours}} ساعة{{/hours}}{{^hours}}مرنة{{/hours}}</b></span>
-                    <span><small>الوحدات</small><b>{{units}}</b></span>
-                    <span><small>نمط التعلّم</small><b>مسجّل</b></span>
-                    <span><small>الرسوم</small><b class="lati-price">{{#price}}{{price}} د.ل{{/price}}{{^price}}مجاني{{/price}}</b></span>
+                    <span><small><i class="fa-regular fa-clock" aria-hidden="true"></i> {{#str}}duration, theme_lati{{/str}}</small><b>{{#hours}}{{#str}}hoursvalue, theme_lati, {{hours}}{{/str}}{{/hours}}{{^hours}}{{#str}}flexible, theme_lati{{/str}}{{/hours}}</b></span>
+                    <span><small><i class="fa-solid fa-layer-group" aria-hidden="true"></i> {{#str}}units, theme_lati{{/str}}</small><b>{{units}}</b></span>
+                    <span><small><i class="fa-regular fa-circle-play" aria-hidden="true"></i> {{#str}}learningmode, theme_lati{{/str}}</small><b>{{#str}}recorded, theme_lati{{/str}}</b></span>
+                    <span><small><i class="fa-solid fa-tag" aria-hidden="true"></i> {{#str}}fees, theme_lati{{/str}}</small><b class="lati-price">{{#price}}{{#str}}pricevalue, theme_lati, {{price}}{{/str}}{{/price}}{{^price}}{{#str}}free, theme_lati{{/str}}{{/price}}</b></span>
                 </span>
-                <span class="btn btn-primary btn-block">عرض البرنامج</span>
+                <span class="btn btn-primary btn-block">{{#str}}viewprogram, theme_lati{{/str}}</span>
             </span>
         </a>
         {{/courses}}
     </div>
     {{/hascourses}}
-    {{^hascourses}}<p class="lati-empty">لا توجد برامج منشورة بعد.</p>{{/hascourses}}
+    {{^hascourses}}<p class="lati-empty">{{#str}}noprograms, theme_lati{{/str}}</p>{{/hascourses}}
 </section>
 
 <section class="container-xl lati-section lati-reveal">
     <div class="lati-head lati-head-center">
-        <div><span class="lati-pill">How it works</span><h2>سجّل وابدأ التعلّم <span class="hl">فوراً</span></h2></div>
+        <div><span class="lati-pill">How it works</span><h2>{{#str}}howtitle, theme_lati{{/str}} <span class="hl">{{#str}}howhl, theme_lati{{/str}}</span></h2></div>
     </div>
     <ol class="lati-steps">
-        <li><span class="lati-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><small>الخطوة 1</small><b>اختر البرنامج</b><p>تصفّح المجالات واقرأ تفاصيل كل برنامج ومحتواه.</p></li>
-        <li><span class="lati-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><small>الخطوة 2</small><b>سجّل وادفع</b><p>أنشئ حسابك وسجّل في البرنامج بالدفع أو بكود التفعيل.</p></li>
-        <li><span class="lati-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span><small>الخطوة 3</small><b>تعلّم واحصل على الشهادة</b><p>شاهد الدروس، اجتز الاختبارات، واحصل على شهادة الأكاديمية.</p></li>
+        <li><span class="lati-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><small>{{#str}}step, theme_lati, 1{{/str}}</small><b>{{#str}}step1, theme_lati{{/str}}</b><p>{{#str}}step1desc, theme_lati{{/str}}</p></li>
+        <li><span class="lati-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span><small>{{#str}}step, theme_lati, 2{{/str}}</small><b>{{#str}}step2, theme_lati{{/str}}</b><p>{{#str}}step2desc, theme_lati{{/str}}</p></li>
+        <li><span class="lati-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span><small>{{#str}}step, theme_lati, 3{{/str}}</small><b>{{#str}}step3, theme_lati{{/str}}</b><p>{{#str}}step3desc, theme_lati{{/str}}</p></li>
     </ol>
 </section>
 
 <section class="container-xl lati-section lati-reveal">
     <div class="lati-head">
-        <div><span class="lati-pill">Partners</span><h2>الاعتمادات <span class="hl">والشراكات</span></h2><p>شركاء الأكاديمية من كبرى الشركات والجهات الدولية</p></div>
+        <div><span class="lati-pill">Partners</span><h2>{{#str}}partnerstitle, theme_lati{{/str}} <span class="hl">{{#str}}partnershl, theme_lati{{/str}}</span></h2><p>{{#str}}partnersdesc, theme_lati{{/str}}</p></div>
     </div>
     <div class="lati-partners">{{#partners}}<span class="lati-partner"><img src="{{image}}" alt="{{name}}" loading="lazy"></span>{{/partners}}</div>
 </section>
@@ -93,8 +94,8 @@
 {{^loggedin}}
 <section class="container-xl lati-section lati-reveal">
     <div class="lati-cta">
-        <div><h2>ابدأ رحلتك التعليمية <span class="hl">اليوم</span></h2><p>أنشئ حسابك مجاناً وتصفّح البرامج التدريبية للأكاديمية.</p></div>
-        <div class="lati-cta-actions"><a class="btn btn-white" href="{{signupurl}}">إنشاء حساب</a><a class="btn btn-glass" href="{{loginurl}}">تسجيل الدخول</a></div>
+        <div><h2>{{#str}}ctatitle, theme_lati{{/str}} <span class="hl">{{#str}}ctahl, theme_lati{{/str}}</span></h2><p>{{#str}}ctadesc, theme_lati{{/str}}</p></div>
+        <div class="lati-cta-actions"><a class="btn btn-white" href="{{signupurl}}">{{#str}}signup, theme_lati{{/str}}</a><a class="btn btn-glass" href="{{loginurl}}">{{#str}}login, theme_lati{{/str}}</a></div>
     </div>
 </section>
 {{/loggedin}}

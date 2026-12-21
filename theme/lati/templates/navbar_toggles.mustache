@@ -1,0 +1,33 @@
+{{!
+    @template theme_lati/navbar_toggles
+    Language toggle (Arabic / English) and light / dark theme toggle.
+}}
+<div class="lati-toggles d-flex align-items-center">
+    <button type="button" class="lati-toggle lati-toggle-lang" data-lati-lang="{{#str}}switchlangcode, theme_lati{{/str}}" title="{{#str}}switchlangtitle, theme_lati{{/str}}">
+        <i class="fa-solid fa-globe" aria-hidden="true"></i><span>{{#str}}switchlang, theme_lati{{/str}}</span>
+    </button>
+    <button type="button" class="lati-toggle lati-toggle-theme" data-lati-theme-toggle aria-pressed="false"
+        aria-label="{{#str}}darkmode, theme_lati{{/str}}" title="{{#str}}darkmode, theme_lati{{/str}}">
+        <i class="fa-regular fa-moon lati-when-light" aria-hidden="true"></i><i class="fa-regular fa-sun lati-when-dark" aria-hidden="true"></i>
+    </button>
+</div>
+{{#js}}
+(function() {
+    var root = document.documentElement;
+    document.querySelectorAll('[data-lati-lang]').forEach(function(b) {
+        b.addEventListener('click', function() {
+            var u = new URL(window.location.href); u.searchParams.set('lang', b.getAttribute('data-lati-lang'));
+            window.location.href = u.toString();
+        });
+    });
+    document.querySelectorAll('[data-lati-theme-toggle]').forEach(function(b) {
+        b.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+        b.addEventListener('click', function() {
+            var dark = root.getAttribute('data-theme') !== 'dark';
+            root.setAttribute('data-theme', dark ? 'dark' : 'light');
+            document.cookie = 'lati_theme=' + (dark ? 'dark' : 'light') + '; path=/; max-age=31536000; SameSite=Lax';
+            document.querySelectorAll('[data-lati-theme-toggle]').forEach(function(x) { x.setAttribute('aria-pressed', dark ? 'true' : 'false'); });
+        });
+    });
+})();
+{{/js}}
