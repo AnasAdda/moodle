@@ -368,3 +368,87 @@ h1, h2, h3, h4, h5 { line-height: 1.42; }
 .course-content .activity-item { border: 1px solid transparent; }
 .course-content .activity-item:hover { border-color: $line; }
 .courseindex .courseindex-item .completioninfo .icon { color: rgba(255,255,255,.8) !important; }
+
+/* ============ Rule: no text is ever clipped, truncated or outside its box ============ */
+/* 1. Truncation utilities wrap instead of cutting with "…" */
+.text-truncate, .courseindex .courseindex-link, .courseindex .courseindex-section-title a, .courseindex .courseindex-section-title,
+.dashboard-card .coursename, .dashboard-card .multiline, .coursename, .categoryname, .breadcrumb-item, .breadcrumb-item a,
+.list-group-item, .dropdown-item, .nav-link, .page-header-headings h1, .card-title, .activityname, .instancename,
+.block .content a, .usertext, .usermenu .usertext, .page-context-header .page-header-headings {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere;
+}
+.lati-course-title { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; min-height: 0 !important; }
+/* 2. Fields: text inputs are wide enough for their placeholder/value; selects size to the chosen option */
+select.custom-select, select.form-select, select.form-control { field-sizing: content; min-width: 10rem; max-width: 100%; padding-inline-end: 2.25rem; }
+.mform input.form-control:not([type=checkbox]):not([type=radio]):not([type=color]), .mform textarea.form-control { width: 100% !important; max-width: 40rem; }
+.mform .fitem .felement { flex: 1 1 auto; min-width: 0; }
+input.form-control, .lati-search input { text-overflow: clip; }
+/* Search boxes: full placeholder always visible */
+.simplesearchform, .coursesearchbox, .simplesearchform .input-group { max-width: none !important; }
+.simplesearchform .input-group { flex-wrap: nowrap; }
+.simplesearchform .input-group > .form-control { flex: 1 1 auto; width: auto; min-width: 16rem; }
+.course-category-select, .categorypicker, #page-course-index-category [role=main] > .d-flex:first-child { flex-wrap: wrap; gap: .75rem; }
+.block_myoverview [data-region=filter] .form-control, .block_timeline [data-region] input.form-control,
+[data-region=search-input] .form-control, .input-group > input.form-control.withclear { min-width: 15rem; }
+@media (max-width: 575.98px) {
+  .simplesearchform, .simplesearchform .input-group { width: 100%; }
+  .simplesearchform .input-group > .form-control, .block_myoverview [data-region=filter] .form-control,
+  .block_timeline [data-region] input.form-control, .input-group > input.form-control.withclear { min-width: 0; width: 100%; }
+  .block_timeline [data-region=filter] > *, .block_timeline .row > [class*=col], .block_myoverview [data-region=filter] > * { flex: 1 1 100%; max-width: 100%; }
+  .lati-search { flex-wrap: wrap; }
+  .lati-search input { flex: 1 1 100%; }
+  .lati-search .btn { flex: 1 1 100%; }
+  .lati-search i { top: 26px; }
+}
+/* 3. Buttons and pills never cut their label */
+.btn, .badge, .lati-pill { white-space: normal; height: auto; }
+@media (max-width: 575.98px) {
+  #page.drawers .main-inner { width: calc(100% - 1.25rem); padding: 1.25rem 1rem; border-radius: 22px; }
+  .tertiary-navigation .navitem, .tertiary-navigation .navitem .simplesearchform, .tertiary-navigation .simplesearchform form { flex: 1 1 100%; width: 100%; }
+  .simplesearchform .input-group { width: 100%; }
+}
+@media (max-width: 575.98px) {
+  .form-control::placeholder { font-size: .88rem; }
+  .block_timeline [data-region=day-filter], .block_timeline [data-region=view-selector], .block_timeline .input-group, .block_timeline [data-action=search] { flex: 1 1 100%; width: 100%; max-width: 100%; }
+  .block_timeline .row.no-gutters > div, .block_timeline [data-region=timeline-filters] > div { flex: 1 1 100% !important; max-width: 100% !important; }
+}
+/* Admin + tables: nothing clipped or outside the screen */
+.form-setting input.form-control:not([type=checkbox]):not([type=radio]):not([type=color]):not([size="2"]):not([size="3"]):not([size="4"]) { width: 100% !important; max-width: 44rem; }
+.form-setting table input.form-control, .form-setting td input.form-control { width: auto !important; min-width: 7.5rem; }
+#inputmaxgrade, input[name=maxgrade], .maxgrade input.form-control { min-width: 6.5rem; }
+select.custom-select, select.form-select { font-size: .95rem; }
+[data-flexitour=container], .modal-dialog { max-width: min(500px, calc(100vw - 24px)) !important; }
+@media (max-width: 575.98px) {
+  #page-header .d-flex.align-items-center, .page-header-headings + * , #page-header .w-100 > .d-flex { flex-wrap: wrap; }
+  .header-actions-container { flex: 1 1 100%; margin-inline-start: 0 !important; margin-top: .5rem; }
+  .header-actions-container .header-action, .header-actions-container .simplesearchform { width: 100%; margin-inline-start: 0 !important; }
+  /* Tables become labelled cards (labels added by the footer script) */
+  table.lati-cards, table.lati-cards tbody, table.lati-cards tr, table.lati-cards td, table.lati-cards th[scope=row] { display: block; width: 100% !important; }
+  table.lati-cards thead { display: none; }
+  table.lati-cards tr { background: #fff; border: 1px solid $line; border-radius: 16px; padding: .5rem .75rem; margin-bottom: .75rem; }
+  table.lati-cards td, table.lati-cards th[scope=row] { border: 0 !important; padding: .35rem 0 !important; text-align: start !important; white-space: normal !important; }
+  table.lati-cards td[data-label]::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 700; color: $ink-3; }
+  table.lati-cards td:empty { display: none; }
+  .flexible-wrap, .table-responsive, .no-overflow { overflow: visible !important; }
+}
+@media (max-width: 575.98px) {
+  /* Long option labels wrap inside the field (customizable select, where supported) */
+  @supports (appearance: base-select) {
+    select.custom-select:not([multiple]), select.form-select:not([multiple]) { appearance: base-select; white-space: normal; width: 100% !important; min-height: 52px; height: auto; line-height: 1.6; padding-block: .55rem; }
+    select.custom-select::picker(select), select.form-select::picker(select) { appearance: base-select; border: 1px solid $line; border-radius: 16px; box-shadow: $shadow-md; max-width: calc(100vw - 24px); }
+    select.custom-select option, select.form-select option { white-space: normal; padding: .5rem .75rem; }
+  }
+  select[multiple] { width: 100% !important; }
+  select[multiple] option { white-space: normal; }
+  /* Help tours stay on screen */
+  [data-flexitour=container] { position: fixed !important; inset-inline: 12px !important; left: 12px !important; right: 12px !important; top: auto !important; bottom: 12px !important; transform: none !important; width: auto !important; max-width: none !important; }
+  [data-flexitour=container] [data-role=arrow], [data-flexitour=container] .arrow { display: none; }
+  /* Rows of checkboxes (e.g. weekend days) wrap */
+  .form-setting table, .form-setting table tbody { display: block; }
+  .form-setting table tr { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+  .form-setting .form-check-inline { margin-inline-end: .75rem; }
+}
+@media (max-width: 575.98px) {
+  .path-grade-report-grader .gradeparent, .path-grade-report-grader .no-overflow, .path-grade-report-grader [data-region=grader-table-wrapper] { overflow-x: auto !important; max-width: 100%; }
+}
+.lati-fullvalue { display: block; margin-top: .35rem; padding: .45rem .75rem; border-radius: 12px; background: $surface-2; color: $ink-2; font-size: .88rem; line-height: 1.6; overflow-wrap: anywhere; white-space: normal; }

@@ -15,3 +15,34 @@
     <div class="container-xl lati-footer-bottom"><span>© الأكاديمية الليبية للاتصالات والمعلوماتية</span>{{{ output.standard_footer_html }}}</div>
     {{{ output.standard_end_of_body_html }}}
 </footer>
+{{#js}}
+/* Phones: turn data tables into labelled cards so no column falls off-screen. Grader report keeps its own scroller. */
+(function() {
+    var mq = window.matchMedia('(max-width: 575.98px)');
+    function label() {
+        if (!mq.matches) { return; }
+        document.querySelectorAll('table.generaltable, table.flexible, table.admintable, table.table').forEach(function(t) {
+            if (t.closest('.gradeparent, .gradereport-grader-table, .que, .calendarmonth, .lati-nocards') || t.classList.contains('lati-cards')) { return; }
+            var heads = t.tHead ? [].map.call(t.tHead.rows[t.tHead.rows.length - 1].cells, function(c) { return c.innerText.trim(); }) : [];
+            [].forEach.call(t.tBodies, function(tb) { [].forEach.call(tb.rows, function(r) {
+                [].forEach.call(r.cells, function(c, i) { if (heads[i] && !c.hasAttribute('data-label')) { c.setAttribute('data-label', heads[i]); } });
+            }); });
+            t.classList.add('lati-cards');
+        });
+    }
+    label();
+    document.addEventListener('core/dynamicTable:tableContentRefreshed', label);
+    /* Single-line fields whose value is longer than the field: show the whole value under it. */
+    function full() {
+        if (!mq.matches) { return; }
+        document.querySelectorAll('input.form-control[type=text], input.form-control[type=url], input.form-control[type=email], input.form-control:not([type])').forEach(function(i) {
+            var box = i.nextElementSibling && i.nextElementSibling.classList.contains('lati-fullvalue') ? i.nextElementSibling : null;
+            var over = i.value && i.scrollWidth > i.clientWidth + 1;
+            if (over && !box) { box = document.createElement('span'); box.className = 'lati-fullvalue'; box.setAttribute('aria-hidden', 'true'); i.after(box); }
+            if (box) { box.textContent = i.value; box.hidden = !over; }
+        });
+    }
+    full();
+    document.addEventListener('input', function(e) { if (e.target.matches && e.target.matches('input.form-control')) { full(); } });
+})();
+{{/js}}
