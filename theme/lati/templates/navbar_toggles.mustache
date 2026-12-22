@@ -3,6 +3,18 @@
     Language toggle (Arabic / English) and light / dark theme toggle.
 }}
 <div class="lati-toggles d-flex align-items-center">
+    {{#courseindex}}
+    <button type="button" class="lati-toggle lati-toggle-drawer lati-toggle-index d-print-none" data-toggler="drawers" data-action="toggle"
+        data-target="theme_boost-drawers-courseindex" title="{{#str}}opendrawerindex, core{{/str}}" aria-label="{{#str}}opendrawerindex, core{{/str}}">
+        <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+    </button>
+    {{/courseindex}}
+    {{#hasblocks}}
+    <button type="button" class="lati-toggle lati-toggle-drawer lati-toggle-blocks d-print-none" data-toggler="drawers" data-action="toggle"
+        data-target="theme_boost-drawers-blocks" title="{{#str}}opendrawerblocks, core{{/str}}" aria-label="{{#str}}opendrawerblocks, core{{/str}}">
+        <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+    </button>
+    {{/hasblocks}}
     <button type="button" class="lati-toggle lati-toggle-lang" data-lati-lang="{{#str}}switchlangcode, theme_lati{{/str}}" title="{{#str}}switchlangtitle, theme_lati{{/str}}">
         <i class="fa-solid fa-globe" aria-hidden="true"></i><span>{{#str}}switchlang, theme_lati{{/str}}</span>
     </button>
